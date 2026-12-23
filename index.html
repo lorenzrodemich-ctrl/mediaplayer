@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#090d16">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Mediaplayer">
@@ -12,76 +12,189 @@
   <link id="appleIcon" rel="apple-touch-icon">
   <link id="favIcon" rel="icon" type="image/png">
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #0f172a;
+      background: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #090d16 45%, #0c4a6e 100%);
       color: #f8fafc;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       margin: 0;
-      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 16px) 16px;
+      padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px;
     }
     .player-container {
-      background: #1e293b;
-      padding: 20px;
-      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      padding: 26px;
+      border-radius: 28px;
       width: 100%;
-      max-width: 760px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-      border: 1px solid #334155;
+      max-width: 780px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #c084fc);
+      box-shadow: 0 0 12px #38bdf8;
+    }
     .header-bar h2 {
       margin: 0;
       font-size: 1.15rem;
-      background: linear-gradient(90deg, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      color: #f1f5f9;
       font-weight: 700;
     }
-    #installBtn { display: none; background: #10b981; font-weight: 600; }
-    video { width: 100%; border-radius: 12px; background: #020617; max-height: 420px; display: block; }
-    .track-title { margin: 14px 0 10px; font-weight: 600; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .progress-container { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 0.85rem; color: #94a3b8; }
-    input[type="range"] { flex: 1; accent-color: #38bdf8; cursor: pointer; height: 6px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .btn-group { display: flex; gap: 8px; }
+    #installBtn {
+      display: none;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 20px;
+    }
+    .media-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #030712;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    video { width: 100%; max-height: 400px; display: block; object-fit: contain; }
+    .track-info { margin: 20px 0 12px; text-align: center; }
+    .track-title {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffff;
+    }
+    .progress-container { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-size: 0.82rem; font-variant-numeric: tabular-nums; color: #94a3b8; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.25); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .btn-group { display: flex; align-items: center; gap: 12px; }
     button, .file-label {
-      background: #334155;
-      color: #fff;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 11px 16px;
+      border-radius: 14px;
       cursor: pointer;
       font-size: 0.92rem;
-      font-weight: 500;
-      transition: transform 0.1s, background 0.2s;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
     }
-    button:active, .file-label:active { transform: scale(0.96); }
-    button:hover, .file-label:hover { background: #475569; }
-    .primary-btn { background: linear-gradient(135deg, #0284c7, #6366f1); font-weight: 600; }
+    button:hover, .file-label:hover { background: rgba(255, 255, 255, 0.14); }
+    button:active, .file-label:active { transform: scale(0.95); }
+    .icon-btn { width: 46px; height: 46px; padding: 0; border-radius: 50%; font-size: 1.1rem; }
+    .primary-btn {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090d16;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    }
+    .primary-btn:hover { background: linear-gradient(135deg, #7dd3fc, #a5b4fc); }
     input[type="file"] { display: none; }
-    .volume-group { display: flex; align-items: center; gap: 6px; width: 125px; }
-    .url-bar { display: flex; gap: 8px; margin-top: 14px; }
-    .url-bar input { flex: 1; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; }
-    .playlist { margin-top: 16px; border-top: 1px solid #334155; padding-top: 10px; max-height: 180px; overflow-y: auto; }
-    .playlist-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 0.92rem; color: #cbd5e1; margin-bottom: 4px; }
-    .playlist-item:hover { background: #33415580; }
-    .playlist-item.active { background: rgba(56, 189, 248, 0.15); color: #38bdf8; font-weight: 600; }
-    .delete-btn { background: transparent; color: #94a3b8; padding: 4px 8px; font-size: 0.9rem; }
+    .volume-group {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 8px 14px;
+      border-radius: 14px;
+      width: 145px;
+    }
+    .url-bar { display: flex; gap: 10px; margin-top: 18px; }
+    .url-bar input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .url-bar input:focus { border-color: #38bdf8; }
+    .playlist {
+      margin-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .playlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: background 0.15s;
+    }
+    .playlist-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .playlist-item.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .delete-btn { background: transparent; border: none; color: #64748b; padding: 4px 8px; font-size: 0.95rem; }
     .delete-btn:hover { color: #f87171; background: transparent; }
   </style>
 </head>
 <body>
 <div class="player-container">
   <div class="header-bar">
-    <h2>▶ PWA Mediaplayer</h2>
-    <button id="installBtn">📲 Installieren</button>
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h2>Mediaplayer</h2>
+    </div>
+    <button id="installBtn">App installieren</button>
   </div>
-  <video id="media" playsinline></video>
-  <div class="track-title" id="trackTitle">Keine Datei geladen</div>
+  <div class="media-wrapper">
+    <video id="media" playsinline></video>
+  </div>
+  <div class="track-info">
+    <div class="track-title" id="trackTitle">Bereit zur Wiedergabe</div>
+  </div>
   <div class="progress-container">
     <span id="currentTime">0:00</span>
     <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
@@ -89,23 +202,21 @@
   </div>
   <div class="controls">
     <div class="btn-group">
-      <button id="prevBtn" title="Vorheriger Titel">⏮</button>
+      <button id="prevBtn" class="icon-btn" title="Vorheriger Titel">⏮</button>
       <button id="playPauseBtn" class="primary-btn">▶ Abspielen</button>
-      <button id="nextBtn" title="Nächster Titel">⏭</button>
-      <button id="fullscreenBtn" title="Vollbild">⛶</button>
+      <button id="nextBtn" class="icon-btn" title="Nächster Titel">⏭</button>
+      <button id="fullscreenBtn" class="icon-btn" title="Vollbild">⛶</button>
     </div>
     <div class="volume-group">
       <span>🔊</span>
       <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="1">
     </div>
-    <label class="file-label">
-      📂 Dateien wählen
-      <input type="file" id="fileInput" accept="audio/*,video/*" multiple>
-    </label>
+    <label for="fileInput" class="file-label">📂 Dateien</label>
+    <input type="file" id="fileInput" multiple>
   </div>
   <div class="url-bar">
     <input type="url" id="urlInput" placeholder="Stream- oder MP3/MP4-Link einfügen...">
-    <button id="addUrlBtn">➕ Link</button>
+    <button id="addUrlBtn">＋ Link</button>
   </div>
   <div class="playlist" id="playlist"></div>
 </div>
